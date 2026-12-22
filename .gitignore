@@ -1,0 +1,17 @@
+# Audio is never committed (see README.md, Data).
+*.wav
+data_source_labeled/
+data_source_unlabeled/
+data_source_test/
+data_labeled/
+data_unlabeled/
+data_test/
+
+# Weights are produced by the runs (teacher weights come from A-Mark-binary-teachers).
+*.pt
+*.pth
+*.pkl
+checkpoints/
+
+__pycache__/
+.venv/

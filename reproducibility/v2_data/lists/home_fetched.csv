@@ -1,0 +1,141 @@
+vol,fname,split,activity,labels,approx_sec,uploader,license,title,url,size_bytes
+dev,65931,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",22.0,dobroide,http://creativecommons.org/licenses/by/3.0/,20090105.frying.03.wav,https://freesound.org/s/65931/,1940478
+eval,288930,eval,cooking,"Cutlery_and_silverware,Dishes_and_pots_and_pans,Chewing_and_mastication,Domestic_sounds_and_home_sounds",21.38,toefur,http://creativecommons.org/publicdomain/zero/1.0/,cutting-food-on-plate.aif,https://freesound.org/s/288930/,1885582
+dev,137258,val,cooking,"Frying_(food),Crackle,Domestic_sounds_and_home_sounds",26.96,xenognosis,http://creativecommons.org/publicdomain/zero/1.0/,Oil sizzle.wav,https://freesound.org/s/137258/,2378174
+dev,166022,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",23.87,Zabuhailo,http://creativecommons.org/licenses/by/3.0/,Potatoes fried in a pan. Mixing. Closing the lid..wav,https://freesound.org/s/166022/,2105750
+eval,347708,eval,cooking,"Frying_(food),Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",22.36,desdur,http://creativecommons.org/licenses/by/3.0/,sizzling oil.wav,https://freesound.org/s/347708/,1972302
+dev,174871,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",29.95,GB01,http://creativecommons.org/licenses/by/3.0/,Sizzle Pop Corn,https://freesound.org/s/174871/,2641962
+dev,418196,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",18.97,ddaedalus,http://creativecommons.org/licenses/by/3.0/,Microwave door opening y closing.wav,https://freesound.org/s/418196/,1672782
+eval,400337,eval,cooking,"Cutlery_and_silverware,Domestic_sounds_and_home_sounds",18.28,harrietniamh,http://creativecommons.org/licenses/by/3.0/,Vegetable Chop,https://freesound.org/s/400337/,1612076
+dev,382709,val,cooking,"Frying_(food),Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",23.66,hmoosher,http://creativecommons.org/publicdomain/zero/1.0/,Butter Sizzling.wav,https://freesound.org/s/382709/,2086742
+dev,156603,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",16.3,davidkyoku,http://creativecommons.org/publicdomain/zero/1.0/,Microwaves working,https://freesound.org/s/156603/,1437390
+eval,408719,eval,cooking,"Frying_(food),Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",20.66,Nkone_M,http://creativecommons.org/licenses/by-nc/3.0/,oil sizzling.wav,https://freesound.org/s/408719/,1822290
+eval,25302,eval,cooking,"Frying_(food),Crowd,Laughter,Domestic_sounds_and_home_sounds,Human_group_actions,Human_voice",24.9,freesound,http://creativecommons.org/publicdomain/zero/1.0/,Frying_Eggs2__ses1.wav,https://freesound.org/s/25302/,2196172
+eval,181261,eval,cooking,"Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",15.18,CapsLok,http://creativecommons.org/publicdomain/zero/1.0/,Small Metal Pots Rattling.wav,https://freesound.org/s/181261/,1338736
+dev,370235,val,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",20.69,mboscolo,http://creativecommons.org/licenses/by-nc/3.0/,Microwave,https://freesound.org/s/370235/,1824714
+eval,144883,eval,cooking,"Frying_(food),Dishes_and_pots_and_pans,Alarm,Domestic_sounds_and_home_sounds",15.87,WillFitch1,http://creativecommons.org/publicdomain/zero/1.0/,Cooking.wav,https://freesound.org/s/144883/,1399886
+dev,329555,val,cooking,"Rattle,Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",25.19,luiiiiiiii,http://creativecommons.org/licenses/by/3.0/,cups dishes shelf kitchen close rattling shaking tinkling earthquake dishes vari XY.wav,https://freesound.org/s/329555/,2221744
+dev,394381,val,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",15.96,leinad123,http://creativecommons.org/publicdomain/zero/1.0/,microondas.wav,https://freesound.org/s/394381/,1408078
+eval,67273,eval,cooking,"Cutlery_and_silverware,Dishes_and_pots_and_pans,Chink_and_clink,Domestic_sounds_and_home_sounds,Glass",28.61,manogie,http://creativecommons.org/licenses/sampling+/1.0/,Bestick.wav,https://freesound.org/s/67273/,2523214
+eval,366620,eval,cooking,"Cutlery_and_silverware,Domestic_sounds_and_home_sounds",27.19,Liefdier101,http://creativecommons.org/licenses/by-nc/3.0/,Cutting a Tomato.wav,https://freesound.org/s/366620/,2398566
+dev,50749,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",23.99,RutgerMuller,http://creativecommons.org/publicdomain/zero/1.0/,Microwave.wav,https://freesound.org/s/50749/,2115902
+eval,378702,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",26.55,13FPanska_Novotny_Stepan,http://creativecommons.org/publicdomain/zero/1.0/,11_Smazeni.wav,https://freesound.org/s/378702/,2342088
+dev,77482,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",23.82,NoiseCollector,http://creativecommons.org/licenses/by/3.0/,SonyECMDS70PWS_grill_steak2.mp3,https://freesound.org/s/77482/,2101326
+eval,85458,eval,cooking,"Microwave_oven,Bell,Domestic_sounds_and_home_sounds",25.9,JasonElrod,http://creativecommons.org/licenses/by/3.0/,Microwave.aif,https://freesound.org/s/85458/,2284458
+eval,387209,eval,cooking,"Cutlery_and_silverware,Drawer_open_or_close,Domestic_sounds_and_home_sounds",19.85,BeeProductive,http://creativecommons.org/publicdomain/zero/1.0/,Cutlery.wav,https://freesound.org/s/387209/,1751230
+dev,408767,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",28.77,OldSchool_,http://creativecommons.org/publicdomain/zero/1.0/,Microwave open close button running.wav,https://freesound.org/s/408767/,2537730
+eval,235694,eval,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",16.35,danehager,http://creativecommons.org/licenses/by/3.0/,African American Woman Using Microwave,https://freesound.org/s/235694/,1441870
+dev,268966,val,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",16.15,kczub,http://creativecommons.org/licenses/by/3.0/,Microwave.WAV,https://freesound.org/s/268966/,1424394
+eval,353124,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",24.97,Benagain,http://creativecommons.org/publicdomain/zero/1.0/,Frying Pan Sizzle,https://freesound.org/s/353124/,2202408
+eval,84925,eval,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",18.43,amszala,http://creativecommons.org/licenses/sampling+/1.0/,Microwave_On.aif,https://freesound.org/s/84925/,1625604
+eval,319017,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",27.41,edenicholas,http://creativecommons.org/publicdomain/zero/1.0/,BaconFryingInPan.flac,https://freesound.org/s/319017/,2417486
+dev,238411,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",26.0,amorralteixe,http://creativecommons.org/licenses/by/3.0/,Microwave2.wav,https://freesound.org/s/238411/,2293278
+eval,197130,eval,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",27.97,neix,http://creativecommons.org/licenses/by/3.0/,nxSample-160.wav,https://freesound.org/s/197130/,2467134
+eval,235551,eval,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",25.67,SkeetMasterFunk69,http://creativecommons.org/publicdomain/zero/1.0/,Microwave sounds.wav,https://freesound.org/s/235551/,2263938
+eval,140454,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",16.14,aesqe,http://creativecommons.org/licenses/by/3.0/,cooking_01.wav,https://freesound.org/s/140454/,1423974
+dev,86186,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",17.15,SteveMannella,http://creativecommons.org/licenses/sampling+/1.0/,Opening and Closing Microwave Door_1-2.aif,https://freesound.org/s/86186/,1512750
+eval,238234,eval,cooking,"Frying_(food),Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",17.57,gis_sweden,http://creativecommons.org/publicdomain/zero/1.0/,StekaChampinjonerLjudAvFläkt_GIS_SWEDEN_140512.wav,https://freesound.org/s/238234/,1550052
+dev,388092,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",22.93,Kalou,http://creativecommons.org/licenses/by/3.0/,frying pan.wav,https://freesound.org/s/388092/,2022606
+dev,254814,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",16.63,kwahmah_02,http://creativecommons.org/licenses/by/3.0/,microwave_1.wav,https://freesound.org/s/254814/,1466728
+dev,15292,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",28.11,Ch0cchi,http://creativecommons.org/licenses/by/3.0/,MEAT SIZZLE.wav,https://freesound.org/s/15292/,2479146
+dev,70763,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",19.31,kayasavas87,http://creativecommons.org/publicdomain/zero/1.0/,Microwave Beeps.wav,https://freesound.org/s/70763/,1703366
+dev,353650,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",18.11,soundatADM,http://creativecommons.org/publicdomain/zero/1.0/,Microwave.wav,https://freesound.org/s/353650/,1597466
+eval,397270,eval,cooking,"Tap,Dishes_and_pots_and_pans,Chink_and_clink,Domestic_sounds_and_home_sounds,Glass",18.0,thebraindrinker,http://creativecommons.org/publicdomain/zero/1.0/,field recording  kitchen jangle.clinking.cabinet.wav,https://freesound.org/s/397270/,1587678
+dev,77923,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",17.3,LG,http://creativecommons.org/licenses/by/3.0/,Stir fry 07.wav,https://freesound.org/s/77923/,1526004
+eval,268128,eval,cooking,"Dishes_and_pots_and_pans,Microwave_oven,Domestic_sounds_and_home_sounds",28.33,Annerie,http://creativecommons.org/licenses/by/3.0/,Microwave.wav,https://freesound.org/s/268128/,2498844
+eval,326978,eval,cooking,"Dishes_and_pots_and_pans,Chink_and_clink,Domestic_sounds_and_home_sounds,Glass",23.5,WingsOfIrony,http://creativecommons.org/licenses/by-nc/3.0/,Tea Cup plased on saucer .wav,https://freesound.org/s/326978/,2072778
+eval,157894,eval,cooking,"Rattle,Cutlery_and_silverware,Drawer_open_or_close,Domestic_sounds_and_home_sounds",27.84,davilca,http://creativecommons.org/licenses/by/3.0/,sfx-cutlery-1.wav,https://freesound.org/s/157894/,2455168
+eval,132472,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",16.56,davidkay,http://creativecommons.org/publicdomain/zero/1.0/,Mushrooms Frying,https://freesound.org/s/132472/,1460814
+dev,188234,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",19.6,wjoojoo,http://creativecommons.org/publicdomain/zero/1.0/,bacon-frying.flac,https://freesound.org/s/188234/,1728590
+dev,212622,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",21.14,Taira Komori,http://creativecommons.org/licenses/by/3.0/,Microwave.mp3,https://freesound.org/s/212622/,1864980
+dev,379184,train,cooking,"Cutlery_and_silverware,Dishes_and_pots_and_pans,Chink_and_clink,Domestic_sounds_and_home_sounds,Glass",18.27,13FPanska_Rajmont_Jan,http://creativecommons.org/publicdomain/zero/1.0/,Míchání tlustá sklenice_01.wav,https://freesound.org/s/379184/,1611448
+dev,128724,val,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",28.23,robgtoner,http://creativecommons.org/licenses/by/3.0/,Microwave.aif,https://freesound.org/s/128724/,2489806
+dev,116346,val,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",25.5,loljames,http://creativecommons.org/licenses/by/3.0/,Micro Wave.wav,https://freesound.org/s/116346/,2249178
+eval,190031,eval,cooking,"Coin_(dropping),Dishes_and_pots_and_pans,Domestic_sounds_and_home_sounds",25.64,eizzof,http://creativecommons.org/publicdomain/zero/1.0/,Coins falling in bowl,https://freesound.org/s/190031/,2261760
+dev,65583,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",21.65,Pogotron,http://creativecommons.org/licenses/sampling+/1.0/,Chicken Frying.wav,https://freesound.org/s/65583/,1909696
+eval,351277,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",17.71,Kinoton,http://creativecommons.org/publicdomain/zero/1.0/,Frying Fat,https://freesound.org/s/351277/,1562162
+eval,424773,eval,cooking,"Microwave_oven,Bell,Domestic_sounds_and_home_sounds",21.43,barbara.raposo,http://creativecommons.org/licenses/by/3.0/,Microwave.m4a,https://freesound.org/s/424773/,1890254
+eval,257436,eval,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",19.09,bormane,http://creativecommons.org/publicdomain/zero/1.0/,Microwave.wav,https://freesound.org/s/257436/,1684042
+dev,34879,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",17.04,Sruddi1,http://creativecommons.org/licenses/sampling+/1.0/,beeping.wav,https://freesound.org/s/34879/,1503310
+dev,111124,train,cooking,"Microwave_oven,Domestic_sounds_and_home_sounds",16.5,StephenSaldanha,http://creativecommons.org/licenses/by/3.0/,HOME_MICROWAVE_STARTUP_BEEPS 01.wav,https://freesound.org/s/111124/,1455378
+eval,272237,eval,cooking,"Cutlery_and_silverware,Dishes_and_pots_and_pans,Chewing_and_mastication,Domestic_sounds_and_home_sounds",17.66,spanrucker,http://creativecommons.org/publicdomain/zero/1.0/,fork mixing cutlery cutting eat chomp chew,https://freesound.org/s/272237/,1558072
+eval,194806,eval,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",17.74,Hannebu,http://creativecommons.org/publicdomain/zero/1.0/,Frying,https://freesound.org/s/194806/,1564980
+dev,109244,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",19.85,miastodzwiekow,http://creativecommons.org/licenses/by/3.0/,ventilation hood_panfrying_191110.mp3,https://freesound.org/s/109244/,1751118
+eval,330300,eval,cooking,"Cutlery_and_silverware,Chewing_and_mastication,Chink_and_clink,Domestic_sounds_and_home_sounds,Glass",23.59,diniunicorn,http://creativecommons.org/publicdomain/zero/1.0/,Child Eats Cereal,https://freesound.org/s/330300/,2080846
+dev,156973,train,cooking,"Frying_(food),Domestic_sounds_and_home_sounds",23.04,martats,http://creativecommons.org/publicdomain/zero/1.0/,frying bacon,https://freesound.org/s/156973/,2031822
+eval,135446,eval,eating,"Crack,Crushing",18.12,jwb4,http://creativecommons.org/publicdomain/zero/1.0/,ice1.wav,https://freesound.org/s/135446/,1597864
+dev,325224,train,eating,Chewing_and_mastication,20.86,PsychoPancake,http://creativecommons.org/licenses/by-nc/3.0/,Eating Apple.wav,https://freesound.org/s/325224/,1839576
+dev,194463,train,eating,Chewing_and_mastication,20.25,Agaxly,http://creativecommons.org/publicdomain/zero/1.0/,Eating Chips.wav,https://freesound.org/s/194463/,1785934
+eval,330835,eval,eating,Chewing_and_mastication,22.75,Donalfonso,http://creativecommons.org/licenses/by-nc/3.0/,Crispbread Knäckebrot,https://freesound.org/s/330835/,2006782
+eval,408095,eval,eating,"Chewing_and_mastication,Breathing,Respiratory_sounds",15.96,biawinter,http://creativecommons.org/licenses/by-nc/3.0/,Chewing,https://freesound.org/s/408095/,1407750
+eval,365818,eval,eating,"Chewing_and_mastication,Breathing,Respiratory_sounds",18.79,Mountain852,http://creativecommons.org/licenses/by-nc/3.0/,Apple Bite,https://freesound.org/s/365818/,1657430
+dev,192091,train,eating,Chewing_and_mastication,17.6,Lonewolf239,http://creativecommons.org/publicdomain/zero/1.0/,Eating a KitKat.wav,https://freesound.org/s/192091/,1552462
+dev,237310,train,eating,Chewing_and_mastication,15.67,nmarciniegasm,http://creativecommons.org/publicdomain/zero/1.0/,Masticado.wav,https://freesound.org/s/237310/,1381878
+eval,412768,eval,eating,Chewing_and_mastication,23.72,ohnobones,http://creativecommons.org/publicdomain/zero/1.0/,Eating_Crunchy.mp3,https://freesound.org/s/412768/,2092110
+dev,114277,train,eating,Chewing_and_mastication,15.65,plingativator,http://creativecommons.org/licenses/by/3.0/,applecrunches.wav,https://freesound.org/s/114277/,1380298
+dev,81866,train,eating,Chewing_and_mastication,16.4,Eelke,http://creativecommons.org/licenses/by-nc/3.0/,eating carrot.aif,https://freesound.org/s/81866/,1446098
+eval,35697,eval,eating,Chewing_and_mastication,18.31,zebraphone,http://creativecommons.org/licenses/by/3.0/,fx_lipsmack_juicy.wav,https://freesound.org/s/35697/,1614926
+dev,365844,train,eating,Chewing_and_mastication,21.68,niittymaa,http://creativecommons.org/publicdomain/zero/1.0/,Eat_Slime_01.wav,https://freesound.org/s/365844/,1912456
+eval,164747,eval,eating,Crushing,27.52,rucisko,http://creativecommons.org/publicdomain/zero/1.0/,stonecrushing,https://freesound.org/s/164747/,2426876
+eval,128901,eval,eating,Chewing_and_mastication,29.98,joshenanigans,http://creativecommons.org/licenses/by/3.0/,Pretzel Mastication - 30 sec.wav,https://freesound.org/s/128901/,2644046
+eval,407502,eval,eating,Chewing_and_mastication,30.0,1Kaylin_Dickson,http://creativecommons.org/licenses/by-nc/3.0/,Eating an apple.wav,https://freesound.org/s/407502/,2646078
+eval,408822,eval,eating,Chewing_and_mastication,16.7,Slooshie_96,http://creativecommons.org/licenses/by-nc/3.0/,Annoying Chewing.wav,https://freesound.org/s/408822/,1473358
+dev,82692,train,eating,Chewing_and_mastication,18.28,Robinhood76,http://creativecommons.org/licenses/by-nc/3.0/,01332 eating biting 2.wav,https://freesound.org/s/82692/,1612376
+dev,411597,train,eating,Chewing_and_mastication,20.0,bryanongsounds,http://creativecommons.org/licenses/by/3.0/,Eating An Apple 01.wav,https://freesound.org/s/411597/,1764078
+dev,400925,train,eating,Chewing_and_mastication,28.22,150112,http://creativecommons.org/publicdomain/zero/1.0/,Eating.mp3,https://freesound.org/s/400925/,2488828
+dev,429889,val,eating,Chewing_and_mastication,20.8,matheusmarchetti,http://creativecommons.org/publicdomain/zero/1.0/,MASTIGANDO_SALGADINHO.wav,https://freesound.org/s/429889/,1834246
+dev,393755,train,eating,Chewing_and_mastication,16.04,addiesindie13,http://creativecommons.org/publicdomain/zero/1.0/,Tasting chocolate,https://freesound.org/s/393755/,1415040
+eval,167507,eval,eating,Chewing_and_mastication,25.52,ultradust,http://creativecommons.org/licenses/by/3.0/,Eating raw vegetables (LOUD),https://freesound.org/s/167507/,2250702
+eval,391500,eval,eating,Crushing,19.12,megashroom,http://creativecommons.org/publicdomain/zero/1.0/,Plastic Bottle Scrunch 170504_1502.wav,https://freesound.org/s/391500/,1686016
+dev,238400,train,eating,Chewing_and_mastication,26.0,amorralteixe,http://creativecommons.org/licenses/by/3.0/,Eating.wav,https://freesound.org/s/238400/,2293278
+eval,366382,eval,eating,Chewing_and_mastication,18.44,Piggimon,http://creativecommons.org/licenses/by-nc/3.0/,Pretzel Eating Variation,https://freesound.org/s/366382/,1626408
+eval,234237,eval,eating,"Chewing_and_mastication,Breathing,Respiratory_sounds",17.36,ProductionNow,http://creativecommons.org/publicdomain/zero/1.0/,Eating Juicy Meat.wav,https://freesound.org/s/234237/,1531406
+dev,408051,train,eating,Chewing_and_mastication,27.0,vince2323,http://creativecommons.org/licenses/by/3.0/,Apple Bit and Chewing 1.WAV,https://freesound.org/s/408051/,2381478
+dev,417549,train,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",20.0,rui_aires,http://creativecommons.org/publicdomain/zero/1.0/,computer_keyboard_slow_1.aif,https://freesound.org/s/417549/,1764078
+dev,60825,train,working,"Writing,Domestic_sounds_and_home_sounds",22.42,Robinhood76,http://creativecommons.org/licenses/by-nc/3.0/,00412 pen writing 2.wav,https://freesound.org/s/60825/,1977352
+dev,365090,val,working,Tearing,18.3,justiiiiin,http://creativecommons.org/licenses/by-nc/3.0/,Tearing material,https://freesound.org/s/365090/,1614138
+dev,319326,val,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",22.73,forseti1121,http://creativecommons.org/publicdomain/zero/1.0/,using the computer.wav,https://freesound.org/s/319326/,2004736
+eval,407709,eval,working,"Typewriter,Typing,Domestic_sounds_and_home_sounds",27.61,170134,http://creativecommons.org/licenses/by-nc/3.0/,Typewriter.wav,https://freesound.org/s/407709/,2435518
+eval,394296,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",19.33,byronabadia,http://creativecommons.org/licenses/by/3.0/,03_Teclado_Ordenador_1.mp3,https://freesound.org/s/394296/,1705132
+eval,425789,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",19.12,thatkellytrna,http://creativecommons.org/publicdomain/zero/1.0/,Typing on Keyboard.wav,https://freesound.org/s/425789/,1686606
+dev,221705,train,working,"Writing,Domestic_sounds_and_home_sounds",27.31,hasbrouck,http://creativecommons.org/licenses/by/3.0/,Chalk on Small Easel.wav,https://freesound.org/s/221705/,2408556
+eval,383869,eval,working,"Packing_tape_and_duct_tape,Domestic_sounds_and_home_sounds",29.79,deleted_user_7146007,http://creativecommons.org/publicdomain/zero/1.0/,Packing Tape Taping,https://freesound.org/s/383869/,2627704
+eval,172743,eval,working,"Computer_keyboard,Human_voice,Typing,Domestic_sounds_and_home_sounds",21.0,coldwellw,http://creativecommons.org/licenses/by/3.0/,Apple_Keyboard_1.wav,https://freesound.org/s/172743/,1852278
+eval,185522,eval,working,"Typewriter,Typing,Domestic_sounds_and_home_sounds",19.1,Leossom,http://creativecommons.org/licenses/by/3.0/,TypeWriting-1Line-CarrierReturn-OneLineWrite-Another Carrier Return.mp3,https://freesound.org/s/185522/,1685052
+dev,187266,train,working,Tearing,15.88,Jonnyhoff91,http://creativecommons.org/publicdomain/zero/1.0/,paper tear.wav,https://freesound.org/s/187266/,1401048
+eval,62469,eval,working,Tearing,15.5,bsumusictech,http://creativecommons.org/publicdomain/zero/1.0/,paper_tear.wav,https://freesound.org/s/62469/,1367246
+dev,432432,train,working,"Typing,Domestic_sounds_and_home_sounds",28.02,NickTHH,http://creativecommons.org/publicdomain/zero/1.0/,Cherry MX Brown Mechanical Keyboard Sound.mp3,https://freesound.org/s/432432/,2471190
+dev,120333,train,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",20.74,cemagar,http://creativecommons.org/licenses/by/3.0/,laptop keyboard.wav,https://freesound.org/s/120333/,1828992
+eval,26479,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",23.22,osivo,http://creativecommons.org/publicdomain/zero/1.0/,typewriter.wav,https://freesound.org/s/26479/,2048036
+eval,130875,eval,working,Crumpling_and_crinkling,22.71,erpe,http://creativecommons.org/licenses/by/3.0/,scratching_rotten_wall.wav,https://freesound.org/s/130875/,2003380
+dev,67449,train,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",15.06,sonsdebarcelona,http://creativecommons.org/licenses/by-nc/3.0/,TeclatBoig.wav,https://freesound.org/s/67449/,1328472
+dev,19488,val,working,"Typewriter,Typing,Domestic_sounds_and_home_sounds",20.62,Halleck,http://creativecommons.org/licenses/by/3.0/,Teletype.flac,https://freesound.org/s/19488/,1818816
+eval,84883,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",25.64,CarlEwart,http://creativecommons.org/licenses/by/3.0/,Computer Keyboard,https://freesound.org/s/84883/,2261070
+dev,193973,train,working,"Typewriter,Typing,Domestic_sounds_and_home_sounds",24.5,soundslikewillem,http://creativecommons.org/licenses/by-nc/3.0/,Fixing Paper in Typewriter Slow.wav,https://freesound.org/s/193973/,2161046
+dev,322213,val,working,"Crumpling_and_crinkling,Tearing",21.2,blouhond,http://creativecommons.org/licenses/by-nc/3.0/,PAPER TEAR variations on tearing a sheet of paper,https://freesound.org/s/322213/,1869638
+dev,17860,train,working,"Writing,Domestic_sounds_and_home_sounds",25.03,sukaton,http://creativecommons.org/publicdomain/zero/1.0/,drawing4.wav,https://freesound.org/s/17860/,2207822
+dev,91484,train,working,"Writing,Domestic_sounds_and_home_sounds",16.35,skynproduction,http://creativecommons.org/publicdomain/zero/1.0/,marker.wav,https://freesound.org/s/91484/,1441870
+dev,376735,train,working,"Typing,Domestic_sounds_and_home_sounds",19.54,Frecsh,http://creativecommons.org/publicdomain/zero/1.0/,Typing on a keyboard,https://freesound.org/s/376735/,1723342
+dev,177883,train,working,"Writing,Domestic_sounds_and_home_sounds",28.36,badvibezproductionz,http://creativecommons.org/licenses/by/3.0/,marker circelbeweging 2.aif,https://freesound.org/s/177883/,2501422
+dev,268575,train,working,"Typing,Domestic_sounds_and_home_sounds",18.88,7h3_lark,http://creativecommons.org/publicdomain/zero/1.0/,Keyboard_Typing.wav,https://freesound.org/s/268575/,1664854
+dev,268826,train,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",29.72,kwahmah_02,http://creativecommons.org/licenses/by/3.0/,keyboardtype.flac,https://freesound.org/s/268826/,2621558
+eval,381295,eval,working,Crumpling_and_crinkling,15.37,Dragon_of_AWESOMENESS,http://creativecommons.org/licenses/by-nc/3.0/,crumpling wraper.wav,https://freesound.org/s/381295/,1355712
+eval,337623,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",16.75,anaphy,http://creativecommons.org/licenses/by/3.0/,angry keyboard.wav,https://freesound.org/s/337623/,1477198
+dev,70768,train,working,"Writing,Domestic_sounds_and_home_sounds",15.02,kayasavas87,http://creativecommons.org/publicdomain/zero/1.0/,Pen Scribbles.wav,https://freesound.org/s/70768/,1324654
+dev,428899,train,working,"Typing,Domestic_sounds_and_home_sounds",28.08,spishka,http://creativecommons.org/licenses/by-nc/3.0/,iphone_typing.wav,https://freesound.org/s/428899/,2476264
+dev,265486,train,working,"Typing,Domestic_sounds_and_home_sounds",19.86,Piulapiu,http://creativecommons.org/publicdomain/zero/1.0/,Keyboard,https://freesound.org/s/265486/,1751630
+dev,232990,train,working,"Writing,Domestic_sounds_and_home_sounds",28.92,Eelke,http://creativecommons.org/licenses/by-nc/3.0/,marker-pen-paper,https://freesound.org/s/232990/,2550794
+eval,380702,eval,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",19.65,vckhaze,http://creativecommons.org/publicdomain/zero/1.0/,typing and click.wav,https://freesound.org/s/380702/,1732916
+eval,365670,eval,working,"Scissors,Tearing,Domestic_sounds_and_home_sounds",18.41,BiancaBothaPure,http://creativecommons.org/licenses/by-nc/3.0/,Cutting paper.wav,https://freesound.org/s/365670/,1623910
+dev,43449,train,working,"Writing,Domestic_sounds_and_home_sounds",17.57,Corsica_S,http://creativecommons.org/licenses/by/3.0/,writing in pencil.wav,https://freesound.org/s/43449/,1549518
+dev,178844,train,working,Tearing,15.0,j1987,http://creativecommons.org/publicdomain/zero/1.0/,papertearing.wav,https://freesound.org/s/178844/,1323078
+dev,232903,train,working,"Writing,Domestic_sounds_and_home_sounds",26.85,Ottomaani138,http://creativecommons.org/publicdomain/zero/1.0/,whiteboard.wav,https://freesound.org/s/232903/,2368104
+eval,340154,eval,working,Crumpling_and_crinkling,17.0,kiefspoon,http://creativecommons.org/publicdomain/zero/1.0/,Paper crumple noise.aif,https://freesound.org/s/340154/,1499478
+eval,45828,eval,working,Tearing,17.5,themfish,http://creativecommons.org/licenses/by/3.0/,tears_from_heaven.wav,https://freesound.org/s/45828/,1543722
+dev,155571,train,working,"Computer_keyboard,Typing,Domestic_sounds_and_home_sounds",18.99,BigKahuna360,http://creativecommons.org/publicdomain/zero/1.0/,Typing External Keyboard 3.wav,https://freesound.org/s/155571/,1674680
+dev,109316,train,working,"Typing,Domestic_sounds_and_home_sounds",25.53,Ryding,http://creativecommons.org/publicdomain/zero/1.0/,"Keyboard, writing.wav",https://freesound.org/s/109316/,2251738
+eval,23633,eval,working,"Packing_tape_and_duct_tape,Domestic_sounds_and_home_sounds",15.73,Percy Duke,http://creativecommons.org/licenses/by/3.0/,Sellotape Dispensed.MP3,https://freesound.org/s/23633/,1387086
+dev,408070,train,working,Tearing,16.46,vince2323,http://creativecommons.org/licenses/by/3.0/,Ripping Paper 1.WAV,https://freesound.org/s/408070/,1452234
+dev,370027,val,working,Crumpling_and_crinkling,18.47,Johnson_1,http://creativecommons.org/licenses/by-nc/3.0/,Paper.wav,https://freesound.org/s/370027/,1629426
+eval,245459,eval,working,"Writing,Domestic_sounds_and_home_sounds",22.61,Rhulk,http://creativecommons.org/publicdomain/zero/1.0/,marker.mp3,https://freesound.org/s/245459/,1994318
+eval,170547,eval,working,"Typewriter,Bell,Typing,Domestic_sounds_and_home_sounds",28.96,fellwell5,http://creativecommons.org/publicdomain/zero/1.0/,Long Sound Typewriter,https://freesound.org/s/170547/,2553934

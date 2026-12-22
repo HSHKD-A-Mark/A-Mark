@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+type: software
+title: "HSHKD A-Mark: An Audio Classification Model with Hard-Soft Hybrid Knowledge Distillation"
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/HSHKD-A-Mark/A-Mark"
+authors:
+  - family-names: Ahn
+    given-names: Su Jin
+  - family-names: Jeon
+    given-names: Young Min
+  - family-names: Ko
+    given-names: Jea Pil
+  - family-names: Park
+    given-names: Ji Su
+preferred-citation:
+  type: conference-paper
+  title: "HSHKD A-Mark: An Audio Classification Model with Hard-Soft Hybrid Knowledge Distillation"
+  authors:
+    - family-names: Ahn
+      given-names: Su Jin
+    - family-names: Jeon
+      given-names: Young Min
+    - family-names: Ko
+      given-names: Jea Pil
+    - family-names: Park
+      given-names: Ji Su
+  collection-title: "Proceedings of the 17th International Conference on Computer Science and its Applications (CSA 2025)"
+  collection-type: proceedings
+  publisher:
+    name: "Springer Singapore"
+  volume: 1583
+  year: 2026
+  doi: "10.1007/978-981-95-7896-2_41"
