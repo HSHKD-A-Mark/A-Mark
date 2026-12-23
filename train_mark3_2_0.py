@@ -207,7 +207,7 @@ def train_mark3_2_0(seed_value=42, mark_version="mark3.2.0"):
     
     # Student가 사용할 텍스트 임베딩 (6개 클래스)
     text_model_student = SentenceTransformer('all-MiniLM-L6-v2', device=device)
-    student_classes = config.get_classes_for_text_prompts()
+    student_classes = config.get_classes_for_evaluation()
     student_prompt_texts = [f"A sound of {cls.replace('_', ' ')} in the room" for cls in student_classes]
     student_text_emb = torch.tensor(text_model_student.encode(student_prompt_texts), dtype=torch.float).to(device)
     student_label_map = config.get_target_label_map()

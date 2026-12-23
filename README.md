@@ -84,6 +84,11 @@ Where the code differs from the paper:
   labeled data get cross-entropy. Both terms use fixed weights (soft 0.7, hard 0.3) and temperature 4.
 - Step 5 of `run_all.py` called a file that does not exist (`generate_test_index_mark3.py`). It now calls
   `generate_dataset_index_mark3.py --mode test`, the script that builds the test index.
+- `vild_config.py` lists a seventh class, `dummy_label`, so that the parser accepts unlabeled clips.
+  `train_mark3_2_0.py` built the student's text embeddings from all seven names while the teacher ensemble
+  produces six-class targets, and training stopped at the first KL term with a size mismatch (7 vs 6). The
+  student's text embeddings now come from `get_classes_for_evaluation()`, the six classes that the ensemble and
+  `eval.py` already use.
 
 ## License
 
