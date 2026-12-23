@@ -1,8 +1,8 @@
 # HSHKD A-Mark (Mark3.2.0)
 
 A-Mark classifies 15-second residential audio clips into five inter-floor noise types and `others`. A single student
-model learns from a few labeled clips with cross-entropy and from unlabeled clips with the soft targets of five
-binary teachers (hard-soft hybrid knowledge distillation). The teachers are in
+model learns from a few labeled clips with cross-entropy and from labeled and unlabeled clips with the soft targets
+of five binary teachers (hard-soft hybrid knowledge distillation). The teachers are in
 [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers).
 
 Su Jin Ahn, Young Min Jeon, Jea Pil Ko, Ji Su Park. HSHKD A-Mark: An Audio Classification Model with Hard-Soft
@@ -76,12 +76,14 @@ python run_all.py --mark_version mark3.2.0
 `run_all.py` resamples every clip to 16 kHz and 15 s, builds the index files, trains the student and evaluates it on
 the test set.
 
-Where the code differs from the paper:
+The loss follows Eq. (1) of the paper with fixed weights (soft 0.7, hard 0.3) and temperature 4: cross-entropy on
+labeled segments and the KL term on all segments, labeled and unlabeled. The student keeps the weights with the
+lowest validation loss and stops after ten epochs without improvement, as the teachers do. Its validation set is
+10% of the labeled segments, split at segment level like the teachers' validation set.
 
-- The paper describes early stopping. `train_mark3_2_0.py` trains for 80 epochs and saves the last weights. It sets
-  aside 10% of the labeled segments as a validation set but does not use it.
-- The paper applies the KL term to labeled and unlabeled data. The code applies it to unlabeled data only;
-  labeled data get cross-entropy. Both terms use fixed weights (soft 0.7, hard 0.3) and temperature 4.
+Changes to the code of the first commit, made while retraining on the recollected v2 data. The model itself is
+unchanged: the same encoder and text-embedding head, the same five teachers and the loss of Eq. (1).
+
 - Step 5 of `run_all.py` called a file that does not exist (`generate_test_index_mark3.py`). It now calls
   `generate_dataset_index_mark3.py --mode test`, the script that builds the test index.
 - `vild_config.py` lists a seventh class, `dummy_label`, so that the parser accepts unlabeled clips.
@@ -89,6 +91,24 @@ Where the code differs from the paper:
   produces six-class targets, and training stopped at the first KL term with a size mismatch (7 vs 6). The
   student's text embeddings now come from `get_classes_for_evaluation()`, the six classes that the ensemble and
   `eval.py` already use.
+- The KL term was computed on unlabeled segments only, and the student was trained for 80 epochs with the last
+  weights saved. Both now follow the paper as described above.
+- The ensemble built each teacher's prompts from the student's class names (`water_sound`, `drill_sound`,
+  `hammer_sound`, `human_voice`), but the teachers were trained with `water`, `construction` and `daily_human`.
+  It now uses the names each teacher was trained with.
+- The ensemble's `others` score was the mean of the five teachers' `others` logits, while each class score came from
+  one teacher. Unless that teacher was very confident, `others` won. The ensemble now treats the teachers as
+  independent experts and multiplies their probabilities: P(class k) is proportional to teacher k's probability of
+  its class times the other teachers' probabilities of `others`, and P(`others`) to the product of all five
+  `others` probabilities. Dividing by the common factor leaves teacher k's log-odds as the score of class k and 0 as
+  the score of `others`. With the final v2 teachers, the top target matches the true class on 79% of the unlabeled
+  segments, against 25% with the old rule (which put `others` on top for 90% of them). The paper describes the soft
+  label only as an aggregation of the per-class and "other" scores.
+- Early stopping waited two epochs in the teachers' `teacher_train.py` (in
+  [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers), `B_T_<n>/teacher_train.py`). In
+  the first v2 run the teachers stopped after 4 to 7 epochs and the student labeled most test segments `others`.
+  Teachers and student now wait ten epochs, the value that `student_train_distillation.py` in the teacher repository
+  already uses. The paper gives no patience value. This change was made after looking at that first run.
 
 ## License
 
