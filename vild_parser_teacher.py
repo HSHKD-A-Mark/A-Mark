@@ -27,7 +27,7 @@ class AudioParser:
 
         try:
             torchaudio.set_audio_backend("soundfile")
-        except RuntimeError:
+        except (RuntimeError, AttributeError):
             pass
 
     def get_all_audio_files(self):
