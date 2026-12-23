@@ -1,5 +1,7 @@
 # Rebuilding the v2 data
 
+English | [한국어](README.ko.md)
+
 These scripts produced the v2 clip lists in `data/provenance_v2.csv` (student) and `B_T_<n>/data/provenance_v2.csv`
 (teachers), and the v1 lists in `provenance_v1.csv`. We ran them once on a local machine, so each script sets its
 input and output folders in constants at the top, which need to be changed before running. The comments in the
