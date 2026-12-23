@@ -351,4 +351,8 @@ def train_mark3_2_0(seed_value=42, mark_version="mark3.2.0"):
 
 if __name__ == "__main__":
     # parser 설정은 필요에 따라 추가
-    train_mark3_2_0(seed_value=42, mark_version="mark3.2.0")
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--seed", type=int, default=42)
+    cli.add_argument("--mark_version", type=str, default="mark3.2.0")
+    cli_args = cli.parse_args()
+    train_mark3_2_0(seed_value=cli_args.seed, mark_version=cli_args.mark_version)

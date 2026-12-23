@@ -9,6 +9,7 @@ import argparse
 # ===== 파라미터 설정 =====
 parser = argparse.ArgumentParser(description="mark3.2.0 전체 학습 파이프라인 (앙상블 지식 증류)")
 parser.add_argument("--mark_version", type=str, default="mark3.2.0", help="실행할 모델 버전")
+parser.add_argument("--seed", type=int, default=42, help="교사·학생 학습 시드 (학생 학습에 전달)")
 args = parser.parse_args()
 mark_version = args.mark_version
 
@@ -84,7 +85,7 @@ def run_step2_generate_dataset_index():
 def run_step3_student_model_train():
     """5명의 전문가 Teacher 지식을 활용하여 Student 모델(mark3.2.0)을 학습시킵니다."""
     # train_mark3_2_0.py는 mark_version 인자만 받으면 됨
-    return run_subprocess(["python", "train_mark3_2_0.py", "--mark_version", mark_version])
+    return run_subprocess(["python", "train_mark3_2_0.py", "--mark_version", mark_version, "--seed", str(args.seed)])
 
 # 테스트 단계로 넘어옴  
 @timed_step
