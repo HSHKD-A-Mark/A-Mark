@@ -36,8 +36,7 @@ driver 580.82.07, PyTorch 2.14.1 with CUDA 13.0, Python 3.13), once for each of 
 run starts from scratch. The notebook copies the code and audio from Drive and checks all 1,930 clips against the
 SHA-256 values in the provenance files. It then trains the five teachers, trains the student with the new teacher
 weights and evaluates the student on the test set (120 clips, 600 segments). The seed fixes the teachers' and the
-student's validation splits, the initial weights and the batch order. cuDNN runs in its default non-deterministic
-mode, so repeating a seed on the same GPU can give slightly different numbers.
+student's validation splits, the initial weights and the batch order.
 
 Mean ± sample standard deviation over the five runs:
 
@@ -46,13 +45,13 @@ Mean ± sample standard deviation over the five runs:
 | Six classes | 0.7043 ± 0.0147 | 0.7446 ± 0.0151 | 0.7043 ± 0.0147 | 0.7052 ± 0.0186 |
 | Inter-floor noise (five classes) vs `others` | 0.8280 ± 0.0197 | 0.9364 ± 0.0087 | 0.8516 ± 0.0261 | 0.8918 ± 0.0137 |
 
-| Seed | Six classes (Acc / Macro P / Macro R / Macro F1) | Binary (Acc / P / R / F1) | Teacher epochs, B_T_1 to B_T_5 | Student epochs |
-|---|---|---|---|---|
-| 42 | 0.7217 / 0.7606 / 0.7217 / 0.7192 | 0.8617 / 0.9371 / 0.8940 / 0.9150 | 76, 80, 77, 47, 36 | 27 |
-| 1 | 0.7033 / 0.7283 / 0.7033 / 0.7053 | 0.8283 / 0.9306 / 0.8580 / 0.8928 | 31, 78, 80, 57, 31 | 27 |
-| 2 | 0.7033 / 0.7316 / 0.7033 / 0.7105 | 0.8117 / 0.9253 / 0.8420 / 0.8817 | 80, 60, 48, 43, 34 | 35 |
-| 3 | 0.6817 / 0.7432 / 0.6817 / 0.6735 | 0.8183 / 0.9474 / 0.8280 / 0.8837 | 60, 59, 36, 52, 32 | 24 |
-| 4 | 0.7117 / 0.7593 / 0.7117 / 0.7175 | 0.8200 / 0.9414 / 0.8360 / 0.8856 | 67, 30, 73, 80, 32 | 45 |
+| Seed | Six classes (Acc / Macro P / Macro R / Macro F1) | Binary (Acc / P / R / F1) |
+|---|---|---|
+| 42 | 0.7217 / 0.7606 / 0.7217 / 0.7192 | 0.8617 / 0.9371 / 0.8940 / 0.9150 |
+| 1 | 0.7033 / 0.7283 / 0.7033 / 0.7053 | 0.8283 / 0.9306 / 0.8580 / 0.8928 |
+| 2 | 0.7033 / 0.7316 / 0.7033 / 0.7105 | 0.8117 / 0.9253 / 0.8420 / 0.8817 |
+| 3 | 0.6817 / 0.7432 / 0.6817 / 0.6735 | 0.8183 / 0.9474 / 0.8280 / 0.8837 |
+| 4 | 0.7117 / 0.7593 / 0.7117 / 0.7175 | 0.8200 / 0.9414 / 0.8360 / 0.8856 |
 
 Mean confusion matrix over the five runs (rows are the true class, 100 segments each):
 
@@ -85,8 +84,7 @@ predicted as water (32.6 segments), an error that the paper did not report.
 
 These errors come from the teachers and from the way their scores are combined. Each teacher is a small CNN trained
 from scratch on 250 clips and sees one-second segments, and the student receives the teachers' opinions through a
-fixed rule. A teacher that also reacts to another class passes that mistake on to the student. In our checks the
-water teacher gave drill clips high scores.
+fixed rule. A teacher that also reacts to another class passes that mistake on to the student.
 
 ### How KAMPA changes this
 
@@ -136,11 +134,8 @@ one Freesound uploader, one BBC disc (first five digits of the ID) or one CHiME-
 | `human_voice` | CHiME-6 adult conversation (Kinect array CH1): teachers S02, labeled S21, unlabeled S09, test S01 |
 | `others` | half indoor household sounds (FSD50K cooking, eating and working clips), half outdoor sounds (AI Hub 71296 traffic and loudspeaker) |
 
-Every clip passed the waveform checks used for KAMPA (level, peak and clipping) on the whole clip and on its first
-five seconds, which are the part the teachers see. Two unlabeled drill clips have a silent stretch longer than three
-seconds and are marked `WARN`. Clips longer than 15 s were cut at the window whose first five seconds are loudest.
-[reproducibility/v2_data](reproducibility/v2_data/) describes how the sources were chosen and how to rebuild the
-clip list.
+[reproducibility/v2_data](reproducibility/v2_data/) describes how the sources were chosen, how the clips were
+checked and cut, and how to rebuild the clip list.
 
 ## Weights
 
@@ -178,13 +173,9 @@ lowest validation loss and stops after ten epochs without improvement, as the te
 We changed the code of the first commit while retraining on the recollected v2 data. The model itself is unchanged:
 the same encoder and text-embedding head, the same five teachers and the loss of Eq. (1).
 
-- Step 5 of `run_all.py` called a file that does not exist (`generate_test_index_mark3.py`). It now calls
-  `generate_dataset_index_mark3.py --mode test`, the script that builds the test index.
-- `vild_config.py` lists a seventh class, `dummy_label`, so that the parser accepts unlabeled clips.
-  `train_mark3_2_0.py` built the student's text embeddings from all seven names while the teacher ensemble
-  produces six-class targets, and training stopped at the first KL term with a size mismatch (7 vs 6). The
-  student's text embeddings now come from `get_classes_for_evaluation()`, the six classes that the ensemble and
-  `eval.py` already use.
+- Two errors stopped the pipeline. Step 5 of `run_all.py` called a missing script and now calls
+  `generate_dataset_index_mark3.py --mode test`. The student's text embeddings included the parser's seventh class
+  `dummy_label` while the ensemble produces six-class targets, and they now come from `get_classes_for_evaluation()`.
 - The KL term was computed on unlabeled segments only, and the student was trained for 80 epochs with the last
   weights saved. Both now follow the paper as described above.
 - The ensemble built each teacher's prompts from the student's class names (`water_sound`, `drill_sound`,
@@ -195,9 +186,8 @@ the same encoder and text-embedding head, the same five teachers and the loss of
   independent experts and multiplies their probabilities: P(class k) is proportional to teacher k's probability of
   its class times the other teachers' probabilities of `others`, and P(`others`) to the product of all five
   `others` probabilities. Dividing by the common factor leaves teacher k's log-odds as the score of class k and 0 as
-  the score of `others`. With teachers trained with the final settings (one local CPU run), the top target matches
-  the true class on 79% of the unlabeled segments, against 25% with the old rule, which put `others` on top for 90%
-  of them. The paper describes the soft label as an aggregation of the per-class and "other" scores.
+  the score of `others`. The paper describes the soft label as an aggregation of the per-class and "other"
+  scores.
 - Early stopping waited two epochs in the teachers' `teacher_train.py` (in
   [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers), `B_T_<n>/teacher_train.py`). In
   the first v2 run the teachers stopped after 4 to 7 epochs and the student labeled most test segments `others`.
