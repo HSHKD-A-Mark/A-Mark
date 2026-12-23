@@ -25,7 +25,85 @@ one-second segments (five per clip). The confusion matrix matches Figure 5 of th
 | Inter-floor noise (five classes) vs `others` | 0.8633 | 0.9860 | 0.8480 | 0.9118 |
 
 For the binary task the precision, recall and F1 are those of the inter-floor noise class (TP 424, FN 76, FP 6,
-TN 94). Results of the v2 retraining will be added after the run.
+TN 94).
+
+## Results of the v2 retraining
+
+The v2 numbers come from five complete runs of
+[`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on Google Colab (Tesla T4, driver 580.82.07,
+PyTorch 2.14.1 with CUDA 13.0, Python 3.13). Each run uses one seed (42, 1, 2, 3 or 4) and starts from scratch. The
+notebook copies the code and audio from Drive, checks all 1,930 clips against the SHA-256 values in the provenance
+files, trains the five teachers, trains the student with the new teacher weights and evaluates it on the test set
+(120 clips, 600 segments). The seed fixes the teachers' and the student's validation splits, the initial weights and
+the batch order. cuDNN runs in its default non-deterministic mode, so repeating a seed on the same GPU can give
+slightly different numbers. The seed 42 run was made first; the `--seed` option was added afterwards with 42 as its
+default, so that run went through the same code.
+
+Mean ± sample standard deviation over the five runs:
+
+| Task | Accuracy | Macro Precision | Macro Recall | Macro F1 |
+|---|---|---|---|---|
+| Six classes | 0.7043 ± 0.0147 | 0.7446 ± 0.0151 | 0.7043 ± 0.0147 | 0.7052 ± 0.0186 |
+| Inter-floor noise (five classes) vs `others` | 0.8280 ± 0.0197 | 0.9364 ± 0.0087 | 0.8516 ± 0.0261 | 0.8918 ± 0.0137 |
+
+| Seed | Six classes (Acc / Macro P / Macro R / Macro F1) | Binary (Acc / P / R / F1) | Teacher epochs, B_T_1 to B_T_5 | Student epochs |
+|---|---|---|---|---|
+| 42 | 0.7217 / 0.7606 / 0.7217 / 0.7192 | 0.8617 / 0.9371 / 0.8940 / 0.9150 | 76, 80, 77, 47, 36 | 27 |
+| 1 | 0.7033 / 0.7283 / 0.7033 / 0.7053 | 0.8283 / 0.9306 / 0.8580 / 0.8928 | 31, 78, 80, 57, 31 | 27 |
+| 2 | 0.7033 / 0.7316 / 0.7033 / 0.7105 | 0.8117 / 0.9253 / 0.8420 / 0.8817 | 80, 60, 48, 43, 34 | 35 |
+| 3 | 0.6817 / 0.7432 / 0.6817 / 0.6735 | 0.8183 / 0.9474 / 0.8280 / 0.8837 | 60, 59, 36, 52, 32 | 24 |
+| 4 | 0.7117 / 0.7593 / 0.7117 / 0.7175 | 0.8200 / 0.9414 / 0.8360 / 0.8856 | 67, 30, 73, 80, 32 | 45 |
+
+Mean confusion matrix over the five runs (rows are the true class, 100 segments each):
+
+| | thumping | water | drill | hammer | voice | others |
+|---|---|---|---|---|---|---|
+| thumping | **58.2** | 2.2 | 0.8 | 13.8 | 0.2 | 24.8 |
+| water | 0.0 | **62.4** | 5.2 | 0.0 | 2.2 | 30.2 |
+| drill | 0.0 | 32.6 | **51.6** | 4.2 | 3.2 | 8.4 |
+| hammer | 6.6 | 0.0 | 0.0 | **90.0** | 0.0 | 3.4 |
+| voice | 0.0 | 0.4 | 2.8 | 0.0 | **89.4** | 7.4 |
+| others | 1.6 | 13.0 | 6.2 | 1.0 | 7.2 | **71.0** |
+
+[`results/v2/`](results/v2/) holds one file per seed (confusion matrix, metrics, runtime, and the SHA-256 of the
+teacher weights, the student weights and the index files) and `amark_v2_summary.json` with the statistics above.
+The trained weights are not in the repository.
+
+Against the paper weights, the six-class macro F1 is higher (0.7052 against 0.6929) and the accuracy is 0.006 lower.
+Binary recall is higher (0.8516 against 0.8480), but binary precision falls from 0.9860 to 0.9364: on average the
+v2 student labels 29 of the 100 `others` segments as inter-floor noise, where the paper weights label 6. The v1
+numbers come from a single run on a test set whose drill clips were also in the drill teacher's data (see Data);
+v2 keeps recordings apart.
+
+### Errors that remain
+
+Two error patterns reported in the paper are still present in v2. Hammer and thumping are confused in both
+directions (per run, 13.8 thumping segments go to hammer and 6.6 hammer segments to thumping), and inter-floor noise
+is missed as `others` (24.8 thumping and 30.2 water segments). The voice errors of the paper mostly disappear
+(89.4 of 100 voice segments are correct), possibly because v2 takes its voice clips from CHiME-6 adult conversation;
+this was not tested separately. One error is new in v2: drill is often predicted as water (32.6 segments).
+
+These errors come from the teachers and from the way their scores are combined. Each teacher is a small CNN trained
+from scratch on 250 clips and sees one-second segments, and the student receives the teachers' opinions through a
+fixed rule. A teacher that also reacts to another class passes that mistake on; in our checks the water teacher
+gave drill clips high scores.
+
+### How KAMPA changes this
+
+[KAMPA](https://github.com/KAMPA-audio/KAMPA), the follow-up to A-Mark, keeps fixed binary teachers and a single
+student but changes the parts these errors point to:
+
+- Teachers: eight EfficientAT mn10 teachers pre-trained on AudioSet, each given a whole 3-second clip, instead of
+  small CNNs trained from scratch on one-second segments.
+- Combining the teachers: a meta-classifier fitted on the same labeled clips as the student turns the eight teacher
+  scores into a nine-class distribution that includes `others`. How much each teacher's score counts is learned from
+  the labeled data instead of being set by a rule.
+- Uncertain clips: each selected unlabeled clip gets one pseudo-label or two candidate labels, weighted by confidence,
+  instead of every segment receiving the ensemble's full target.
+- Classes: water is split into `water_toilet` and `water_shower`.
+
+With 200 labeled clips KAMPA reaches 0.9316 ± 0.0102 accuracy and 0.9314 ± 0.0098 macro F1 over seeds 1 to 5. Its
+classes, data and test set differ from A-Mark's, so the two sets of numbers are not directly comparable.
 
 ## Data
 
@@ -74,7 +152,8 @@ python run_all.py --mark_version mark3.2.0
 ```
 
 `run_all.py` resamples every clip to 16 kHz and 15 s, builds the index files, trains the student and evaluates it on
-the test set.
+the test set. `--seed` (default 42) sets the student's seed; the teachers take the same option. The notebook runs the
+whole chain, teachers included, once per seed and skips seeds whose result is already on Drive.
 
 The loss follows Eq. (1) of the paper with fixed weights (soft 0.7, hard 0.3) and temperature 4: cross-entropy on
 labeled segments and the KL term on all segments, labeled and unlabeled. The student keeps the weights with the
@@ -101,8 +180,9 @@ unchanged: the same encoder and text-embedding head, the same five teachers and 
   independent experts and multiplies their probabilities: P(class k) is proportional to teacher k's probability of
   its class times the other teachers' probabilities of `others`, and P(`others`) to the product of all five
   `others` probabilities. Dividing by the common factor leaves teacher k's log-odds as the score of class k and 0 as
-  the score of `others`. With the final v2 teachers, the top target matches the true class on 79% of the unlabeled
-  segments, against 25% with the old rule (which put `others` on top for 90% of them). The paper describes the soft
+  the score of `others`. With teachers trained with the final settings (one local CPU run), the top target matches
+  the true class on 79% of the unlabeled segments, against 25% with the old rule (which put `others` on top for 90%
+  of them). The paper describes the soft
   label only as an aggregation of the per-class and "other" scores.
 - Early stopping waited two epochs in the teachers' `teacher_train.py` (in
   [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers), `B_T_<n>/teacher_train.py`). In

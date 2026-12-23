@@ -1,0 +1,123 @@
+{
+ "seed": 4,
+ "run_id": "20261223_125757",
+ "runtime": {
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "sm": "75",
+  "gpu_mem_gb": 14.6,
+  "driver": "580.82.07",
+  "cpu_cores": 2,
+  "ram_gb": 12.7,
+  "python": "3.13.18",
+  "sentence_transformers": "5.7.0",
+  "torchaudio": "2.11.0+cu130",
+  "sklearn": "1.6.1",
+  "soundfile": "0.14.0"
+ },
+ "confusion_matrix": {
+  "classes": [
+   "thumping",
+   "water_sound",
+   "drill_sound",
+   "hammer_sound",
+   "human_voice",
+   "others"
+  ],
+  "rows_true": [
+   [
+    59,
+    3,
+    1,
+    9,
+    0,
+    28
+   ],
+   [
+    0,
+    63,
+    2,
+    0,
+    1,
+    34
+   ],
+   [
+    0,
+    33,
+    52,
+    3,
+    2,
+    10
+   ],
+   [
+    7,
+    0,
+    0,
+    89,
+    0,
+    4
+   ],
+   [
+    0,
+    2,
+    2,
+    0,
+    90,
+    6
+   ],
+   [
+    1,
+    16,
+    2,
+    0,
+    7,
+    74
+   ]
+  ]
+ },
+ "six_class": {
+  "Accuracy": 0.7116666666666667,
+  "Macro Precision": 0.7593269297935262,
+  "Macro Recall": 0.7116666666666666,
+  "Macro F1": 0.7175028628759293
+ },
+ "binary_floor_noise_vs_others": {
+  "Accuracy": 0.82,
+  "Precision": 0.9414414414414415,
+  "Recall": 0.836,
+  "F1": 0.885593220338983,
+  "TP": 418,
+  "FN": 82,
+  "FP": 26,
+  "TN": 74
+ },
+ "teacher_weights_sha256": {
+  "mark2.5.0": {
+   "encoder": "b03a8ccdf67d9e3e530b4e674c62b68847550e14be0249db4755d8656697a848",
+   "classifier": "b32e2c7c586ae608a029fc14b930633ded0f00aea99cdd62febd36dfc21588d5"
+  },
+  "mark2.6.0": {
+   "encoder": "7bda133387b5cd482c017f01c460a883045304024b461abfdb0b2144e544e976",
+   "classifier": "c601edc97057a0571d16d05f42700a75c2ee71c54f82ec84e8adac7357b764ac"
+  },
+  "mark2.7.0": {
+   "encoder": "04286aafd2f6674cdaff489813103b9248be94c3641ed295c6d61e8a2bb86047",
+   "classifier": "54281d69b3db0fb1560b940516bc8f6930efd28a142f03ee1996c9191279537d"
+  },
+  "mark2.8.0": {
+   "encoder": "e6adadd45152a2721a0fcbeebfb1e3c559d5c79c4d951c19f3ea171e10c8b54d",
+   "classifier": "a60339a46c08bc9d4c362d0fa210c1ac7b80bcc3485def74930707eb82ac7612"
+  },
+  "mark2.9.0": {
+   "encoder": "b315c3123c83a51ca03a70b42ac5f6f9cade94cc96c19b4fcbac032f51c74756",
+   "classifier": "85b5d50f8c93450fc2b76adb4fdabeef644f6f111187133ac5296fa2155b15bd"
+  }
+ },
+ "student_model_sha256": "296620a1b992585905f3dc30496389cd51c76801c01b436e560a019956adffaf",
+ "dataset_csv_sha256": {
+  "labeled": "63beb0aa8fd43863fe0ca9090e1fa34eccc4acbbbdcce64ae0465ea1863f8b6e",
+  "unlabeled": "cc381718d6e154272a7238b2d6d7651f96c6649adc8b410f7cd23c722c950896",
+  "test": "3d0801eeb3930e8051a2f010f6e53a8a6f325852b85a6818f48fd32417a846b7"
+ }
+}
