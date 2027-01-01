@@ -2,10 +2,10 @@
 
 English | [한국어](README.ko.md)
 
-A-Mark classifies 15-second residential audio clips into five inter-floor noise types and `others`. A single
-student learns from cross-entropy on a few labeled clips and from a KL term toward the combined scores of five
-binary teachers on labeled and unlabeled clips. The paper calls this hard-soft hybrid knowledge distillation. Each
-teacher detects one noise type and is trained in
+A-Mark classifies 15-second residential audio clips into five inter-floor noise types and `others`. A single student
+learns from cross-entropy on a few labeled clips and from a KL term toward the combined scores of five binary
+teachers on labeled and unlabeled clips. The paper calls this hard-soft hybrid knowledge distillation. Each teacher
+detects one noise type and is trained in
 [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers).
 
 Su Jin Ahn, Young Min Jeon, Jea Pil Ko, Ji Su Park. HSHKD A-Mark: An Audio Classification Model with Hard-Soft
@@ -32,14 +32,13 @@ In the binary task the five noise types form the positive class, and precision, 
 
 ## Results of the v2 retraining
 
-To check whether the results of the paper hold on newly collected data, we retrained the teachers and the student
-on v2 five times, with seeds 42, 1, 2, 3 and 4. Each run executes
-[`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on Google Colab (Tesla T4, driver 580.82.07, PyTorch
-2.14.1 with CUDA 13.0, Python 3.13), and [`notebooks/A-Mark_v2_training.ipynb`](notebooks/A-Mark_v2_training.ipynb)
-is its English version. The notebook copies the code and audio from Drive, checks the 1,930 clips against the
-SHA-256 values in the provenance files, trains the five teachers, and then trains and evaluates the student with
-the new teacher weights. The seed sets the validation splits, the initial weights and the batch order of the
-teachers and the student.
+To check whether the results of the paper hold on newly collected data, we retrained the teachers and the student on
+v2 five times. The seeds are 42, 1, 2, 3 and 4, and the validation splits, initial weights and batch order differ
+between runs accordingly. Each run executes [`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on
+Google Colab (Tesla T4, driver 580.82.07, PyTorch 2.14.1 with CUDA 13.0, Python 3.13), and
+[`notebooks/A-Mark_v2_training.ipynb`](notebooks/A-Mark_v2_training.ipynb) is its English version. The notebook
+copies the code and audio from Drive, checks the 1,930 clips against the SHA-256 values in the provenance files,
+trains the five teachers, and then trains and evaluates the student with the new teacher weights.
 
 Mean ± sample standard deviation over the five runs:
 
@@ -73,7 +72,7 @@ The result file of each run in [`results/v2/`](results/v2/) records the confusio
 and the SHA-256 of the teacher weights, the student weights and the index files. `amark_v2_summary.json` contains
 the statistics above, and the weights of the five runs are in the release described under Weights.
 
-Compared with the paper weights, the v2 runs give 0.57 percentage points lower accuracy, 4.50 points lower macro
+Compared with the paper weights, the v2 runs show 0.57 percentage points lower accuracy, 4.50 points lower macro
 precision, 0.57 points lower macro recall and 1.23 points higher macro F1 on the six-class task. On the binary task
 accuracy, precision, recall and F1 change by −3.53, −4.96, +0.36 and −2.00 points, respectively. Binary precision
 falls because the v2 student labels more `others` segments as inter-floor noise, 29 of 100 against 6 for the paper
@@ -88,19 +87,18 @@ CHiME-6 adult conversation. A new pattern in v2 is that drill segments are often
 
 We attribute these errors to how the teachers are built and combined. Each teacher is a small CNN trained from
 scratch on 250 clips, with one-second segments as input. The teacher scores are combined by a fixed rule, so when a
-teacher also responds to another class, its error carries over to the student.
+teacher also responds to another class, its error affects the student.
 
 ### Changes in KAMPA
 
 [KAMPA](https://github.com/KAMPA-audio/KAMPA), the follow-up to A-Mark, keeps fixed binary teachers and a single
 student but uses different teachers and a different way of combining their scores. Its eight teachers are
 EfficientAT mn10 models pre-trained on AudioSet, and they take the whole 3-second clip as input. A meta-classifier
-fitted on the labeled clips combines the eight teacher scores into a nine-class distribution that includes
-`others`, so the weight of each teacher is learned from labeled data. Each selected unlabeled clip then receives
-one pseudo-label or two candidate labels with a confidence weight. KAMPA also splits water into `water_toilet` and
-`water_shower`. With 200 labeled clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision,
-0.9316 ± 0.0102 macro recall and 0.9314 ± 0.0098 macro F1 over seeds 1 to 5 on its nine-class test set of 430
-clips.
+fitted on the labeled clips combines the eight teacher scores into a nine-class distribution that includes `others`,
+so the weight of each teacher is learned from labeled data. Each selected unlabeled clip then receives one
+pseudo-label or two candidate labels with a confidence weight. KAMPA also splits water into `water_toilet` and
+`water_shower`. With 200 labeled clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision, 0.9316
+± 0.0102 macro recall and 0.9314 ± 0.0098 macro F1 over seeds 1 to 5 on its nine-class test set of 430 clips.
 
 ## Data
 
@@ -113,15 +111,15 @@ three student folders contain the following clips:
 | `data_source_test/<class>/` | 120 clips | 120 clips, 20 per class |
 | `data_source_unlabeled/` | 500 clips | 500 clips, 83 or 84 per class, numbered in random order |
 
-[`data/provenance_v1.csv`](data/provenance_v1.csv) lists the v1 files. We matched 102 of them byte for byte to
-AI Hub dataset 71296 and marked the rest `unknown`. Tracing the files showed two problems in v1. The labeled
-`drill_sound` folder contains 7 clips, while the paper reports 10 per class (`construction_drill_2`, `_4` and `_5` are
-missing from the first commit on). The drill teacher's data (mark2.7.0, files 31 to 50) contains the 20
+[`data/provenance_v1.csv`](data/provenance_v1.csv) lists the v1 files. We matched 102 of them byte for byte to AI
+Hub dataset 71296 and marked the rest `unknown`. Tracing the files showed two problems in v1. The labeled
+`drill_sound` folder contains 7 clips, while the paper reports 10 per class (`construction_drill_2`, `_4` and `_5`
+are missing from the first commit on). The drill teacher's data (mark2.7.0, files 31 to 50) contains the 20
 `drill_sound` test clips.
 
-We collected v2 at the same scale and assigned each recording to only one of the teacher data, the student's
-labeled data, its unlabeled data and its test data. A recording here means one AI Hub recording day (the date in the
-file name), one Freesound uploader, one BBC disc (the first five digits of the ID) or one CHiME-6 session.
+We collected v2 at the same scale and assigned each recording to only one of the teacher data, the student's labeled
+data, its unlabeled data and its test data. A recording here means one AI Hub recording day (the date in the file
+name), one Freesound uploader, one BBC disc (the first five digits of the ID) or one CHiME-6 session.
 [`data/provenance_v2.csv`](data/provenance_v2.csv) lists the v2 files with the source, the source file or ID, the
 start time of the 15-second cut, the licence and the SHA-256 of each clip. The v2 clips come from the following
 sources:
@@ -148,8 +146,8 @@ student and the ten teacher files it was trained with.
 | `A-Mark_v1_paper.zip` | Weights used for the paper and the v1 results above |
 | `A-Mark_v2_seed<n>.zip` (n = 42, 1, 2, 3, 4) | Weights of the five v2 runs |
 
-`SHA256SUMS.txt` lists the SHA-256 of each archive and of each file in it. To evaluate a run, unzip its archive
-into this folder, prepare `data_test/` and `dataset_test.csv` with steps 4 and 5 of `run_all.py`, and run
+`SHA256SUMS.txt` lists the SHA-256 of each archive and of each file in it. To evaluate a run, unzip its archive into
+this folder, prepare `data_test/` and `dataset_test.csv` with steps 4 and 5 of `run_all.py`, and run
 `python eval.py --mark_version mark3.2.0`.
 
 ## Training and evaluation
@@ -163,8 +161,8 @@ python run_all.py --mark_version mark3.2.0 --seed 42
 
 `run_all.py` resamples every clip to 16 kHz and 15 s, builds the index files, trains the student and evaluates it on
 the test set. Its `--seed` option (default 42) sets the seed of the student, and `teacher_train.py` takes the same
-option. For each seed, the notebook trains the teachers, trains the student and evaluates it, and it skips seeds whose
-results are already on Drive.
+option. For each seed, the notebook trains the teachers, trains the student and evaluates it, and it skips seeds
+whose results are already on Drive.
 
 The loss follows Eq. (1) of the paper, with fixed weights of 0.7 for the soft term and 0.3 for the hard term and a
 temperature of 4. Cross-entropy applies to the labeled segments and the KL term to all segments. During training the
@@ -184,15 +182,15 @@ changes.
    `construction`, `daily_human`). The first commit used the student's names (`water_sound`, `drill_sound`,
    `hammer_sound`, `human_voice`).
 4. The ensemble treats the teachers as independent experts and multiplies their probabilities. P(class k) is
-   proportional to the probability that teacher k gives its class times the probabilities of `others` from the
-   other teachers, and P(`others`) is proportional to the product of all five `others` probabilities. After division
-   by the common factor, the score of class k is the log-odds of teacher k and the score of `others` is 0. The first
-   commit used the mean of the five `others` logits, which put `others` first unless one teacher was very
-   confident. The paper describes the soft label as an aggregation of the per-class scores and the `others` score.
-5. Teachers and student stop after ten epochs without improvement, the value that `student_train_distillation.py`
-   in the teacher repository uses. The first commit stopped the teachers after two epochs without improvement. In
-   the first v2 run the teachers then stopped after 4 to 7 epochs and the student labeled most test segments
-   `others`, so we raised the patience to ten.
+   proportional to the probability that teacher k gives its class times the probabilities of `others` from the other
+   teachers, and P(`others`) is proportional to the product of all five `others` probabilities. After division by
+   the common factor, the score of class k is the log-odds of teacher k and the score of `others` is 0. The first
+   commit used the mean of the five `others` logits, which put `others` first unless one teacher was very confident.
+   The paper describes the soft label as an aggregation of the per-class scores and the `others` score.
+5. Teachers and student stop after ten epochs without improvement, the value that `student_train_distillation.py` in
+   the teacher repository uses. The first commit stopped the teachers after two epochs without improvement. In the
+   first v2 run the teachers then stopped after 4 to 7 epochs and the student labeled most test segments `others`,
+   so we raised the patience to ten.
 
 ## License
 

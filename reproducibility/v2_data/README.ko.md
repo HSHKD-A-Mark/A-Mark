@@ -4,13 +4,12 @@
 
 이 폴더에는 v2 데이터를 구성하고 클립 목록을 작성하는 데 사용한 스크립트가 있다. 학생 모델의 클립 목록은
 `data/provenance_v2.csv`, 교사 모델의 클립 목록은 `B_T_<n>/data/provenance_v2.csv`이며, v1 데이터의 목록인
-`provenance_v1.csv`도 이 폴더의 스크립트로 작성하였다. 스크립트는 로컬 컴퓨터에서 한 번 실행하였으므로 입력 폴더와
-출력 폴더가 파일 상단의 상수로 지정되어 있으며, 실행하기 전에 이 값을 변경해야 한다. 스크립트의 주석은 한국어로
-작성하였다.
+`provenance_v1.csv`도 이 폴더의 스크립트로 작성했다. 스크립트는 로컬 컴퓨터에서 한 번 실행했으므로 입력 폴더와 출력
+폴더가 파일 상단의 상수로 지정되어 있으며, 실행하기 전에 이 값을 변경해야 한다. 스크립트의 주석은 한국어로 작성했다.
 
 ## 내려받을 출처
 
-| 출처 | 사용한 자료 | 받는 곳 |
+| 출처 | 사용한 자료 | 내려받는 위치 |
 |---|---|---|
 | AI Hub 71296 | 발걸음, 망치질, 변기 물 내림, 샤워, 암반 드릴, 교통 소음, 확성기 | aihub.or.kr에서 이용을 신청한다(데이터셋 71296). 이용 약관은 재배포를 허용하지 않는다 |
 | CHiME-6 | dev S02, S09와 eval S01, S21의 Kinect 배열 CH1, 전사 파일 | OpenSLR 150 |
@@ -27,14 +26,14 @@
 3. `drill_durations.py`와 `fetch_drill.py`는 FSD50K의 `Drill` 클립과 메타데이터를 수집하여 `lists/drill_fetched.csv`에
    기록한다. `home_candidates.py`와 `fetch_home.py`는 15초 이상인 FSD50K의 생활 소리 클립 가운데 요리, 식사, 작업
    라벨이 있고 제외 라벨(말소리, 물소리, 발걸음, 도구, 문, 동물 등)이 없는 클립을 수집한다. 이 가운데 140개를
-   업로더별로 번갈아 선택하여(시드 42) `lists/home_fetched.csv`에 기록한다. 라벨 묶음은 KAMPA의
+   업로더별로 번갈아 선택하여(시드 42) `lists/home_fetched.csv`에 기록한다. 라벨 집합은 KAMPA의
    `gate_external_candidates.py`에 정의된 것을 사용한다.
 4. `build_manifest.py`는 녹음을 네 분할에 배정하고 아래 규칙에 따라 클립을 선택하여 `manifest_v2.csv`에 기록한다.
 5. `materialize.py`는 선택한 클립을 두 저장소의 폴더 구조에 맞게 저장하고 `provenance_v2.csv`를 작성한다.
 6. `make_provenance_v2.py`는 `provenance_v2.csv`를 저장소별로 분할한다.
 
 `index_amark.py`, `confirm_blob.py`, `make_provenance_v1.py`는 v1 파일의 출처를 AI Hub에서 추적하는 스크립트이다.
-지문으로 후보 파일을 찾은 뒤, 파일 전체의 git blob SHA-1 값을 비교하여 일치 여부를 확인한다.
+지문으로 후보 파일을 검색한 뒤, 파일 전체의 git blob SHA-1 값을 비교하여 일치 여부를 확인한다.
 
 ## `build_manifest.py`의 규칙
 
