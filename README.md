@@ -33,9 +33,8 @@ In the binary task the five noise types form the positive class, and precision, 
 ## Results of the v2 retraining
 
 To check whether the results of the paper hold on newly collected data, we retrained the teachers and the student on
-v2 five times. The seeds are 42, 1, 2, 3 and 4, and the validation splits, initial weights and batch order differ
-between runs accordingly. Each run executes [`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on
-Google Colab (Tesla T4, driver 580.82.07, PyTorch 2.14.1 with CUDA 13.0, Python 3.13), and
+v2 five times, with seeds 42, 1, 2, 3 and 4. Each run executes
+[`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on Google Colab (Tesla T4, driver 580.82.07, PyTorch 2.14.1 with CUDA 13.0, Python 3.13), and
 [`notebooks/A-Mark_v2_training.ipynb`](notebooks/A-Mark_v2_training.ipynb) is its English version. The notebook
 copies the code and audio from Drive, checks the 1,930 clips against the SHA-256 values in the provenance files,
 trains the five teachers, and then trains and evaluates the student with the new teacher weights.
@@ -82,8 +81,8 @@ weights.
 
 The mean confusion matrix shows the two error patterns that the paper reports. Hammer and thumping are confused in
 both directions, and inter-floor noise is often labeled `others`, especially thumping and water. Voice, which the
-paper reports as often confused with `others`, is the second best recognized class in v2, where its clips come from
-CHiME-6 adult conversation. A new pattern in v2 is that drill segments are often predicted as water.
+paper reports as often confused with `others`, has the second highest recall in v2. We suspect that this is
+because its v2 clips come from CHiME-6 adult conversation. A new pattern in v2 is that drill segments are often predicted as water.
 
 We attribute these errors to how the teachers are built and combined. Each teacher is a small CNN trained from
 scratch on 250 clips, with one-second segments as input. The teacher scores are combined by a fixed rule, so when a
@@ -96,8 +95,8 @@ student but uses different teachers and a different way of combining their score
 EfficientAT mn10 models pre-trained on AudioSet, and they take the whole 3-second clip as input. A meta-classifier
 fitted on the labeled clips combines the eight teacher scores into a nine-class distribution that includes `others`,
 so the weight of each teacher is learned from labeled data. Each selected unlabeled clip then receives one
-pseudo-label or two candidate labels with a confidence weight. KAMPA also splits water into `water_toilet` and
-`water_shower`. With 200 labeled clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision, 0.9316
+pseudo-label or two candidate labels with a confidence weight. To classify water sounds more
+precisely, KAMPA divides the single water class of A-Mark into `water_toilet` and `water_shower`. With 200 labeled clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision, 0.9316
 ± 0.0102 macro recall and 0.9314 ± 0.0098 macro F1 over seeds 1 to 5 on its nine-class test set of 430 clips.
 
 ## Data
@@ -121,7 +120,7 @@ We collected v2 at the same scale and assigned each recording to only one of the
 data, its unlabeled data and its test data. A recording here means one AI Hub recording day (the date in the file
 name), one Freesound uploader, one BBC disc (the first five digits of the ID) or one CHiME-6 session.
 [`data/provenance_v2.csv`](data/provenance_v2.csv) lists the v2 files with the source, the source file or ID, the
-start time of the 15-second cut, the licence and the SHA-256 of each clip. The v2 clips come from the following
+start time of the 15-second cut, the license and the SHA-256 of each clip. The v2 clips come from the following
 sources:
 
 | Class | v2 sources |
@@ -169,7 +168,7 @@ temperature of 4. Cross-entropy applies to the labeled segments and the KL term 
 student keeps the weights with the lowest validation loss and stops after ten epochs without improvement. Its
 validation set is 10% of the labeled segments, split at segment level.
 
-We adapted the code of the first commit to the recollected v2 data. The model of the paper, which consists of the
+We adapted the code of the first commit to the newly collected v2 data. The model of the paper, which consists of the
 encoder, the text-embedding head, the five teachers and the loss of Eq. (1), is unchanged. We made the following
 changes.
 
