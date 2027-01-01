@@ -2,10 +2,11 @@
 
 English | [한국어](README.ko.md)
 
-A-Mark classifies 15-second residential audio clips into five inter-floor noise types and `others`. A single student
-learns from cross-entropy on a few labeled clips and from a KL term toward the combined scores of five binary
-teachers on labeled and unlabeled clips. The paper calls this hard-soft hybrid knowledge distillation. Each teacher
-detects one noise type and is trained in [A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers).
+A-Mark classifies 15-second residential audio clips into five inter-floor noise types and `others`. A single
+student learns from cross-entropy on a few labeled clips and from a KL term toward the combined scores of five
+binary teachers on labeled and unlabeled clips. The paper calls this hard-soft hybrid knowledge distillation. Each
+teacher detects one noise type and is trained in
+[A-Mark-binary-teachers](https://github.com/HSHKD-A-Mark/A-Mark-binary-teachers).
 
 Su Jin Ahn, Young Min Jeon, Jea Pil Ko, Ji Su Park. HSHKD A-Mark: An Audio Classification Model with Hard-Soft
 Hybrid Knowledge Distillation. In Proceedings of CSA 2025, Lecture Notes in Electrical Engineering, vol. 1583,
@@ -14,7 +15,7 @@ Springer Singapore, 2026. https://doi.org/10.1007/978-981-95-7896-2_41
 ## Classes
 
 The student predicts six classes, `thumping`, `water_sound`, `drill_sound`, `hammer_sound`, `human_voice` and
-`others`. Labeled and test clips take their class from the name of the folder that holds them.
+`others`. The class of each labeled and test clip is given by its folder name.
 
 ## Results of the paper weights (v1)
 
@@ -33,12 +34,12 @@ In the binary task the five noise types form the positive class, and precision, 
 
 To check whether the results of the paper hold on newly collected data, we retrained the teachers and the student
 on v2 five times, with seeds 42, 1, 2, 3 and 4. Each run executes
-[`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on Google Colab (Tesla T4, driver 580.82.07,
-PyTorch 2.14.1 with CUDA 13.0, Python 3.13), and
-[`notebooks/A-Mark_v2_training.ipynb`](notebooks/A-Mark_v2_training.ipynb) is its English version. The notebook copies the code and audio from Drive, checks the 1,930
-clips against the SHA-256 values in the provenance files, trains the five teachers, and then trains and evaluates
-the student with the new teacher weights. The seed sets the validation splits, the initial weights and the batch
-order of the teachers and the student.
+[`notebooks/A-Mark_v2_학습.ipynb`](notebooks/A-Mark_v2_학습.ipynb) on Google Colab (Tesla T4, driver 580.82.07, PyTorch
+2.14.1 with CUDA 13.0, Python 3.13), and [`notebooks/A-Mark_v2_training.ipynb`](notebooks/A-Mark_v2_training.ipynb)
+is its English version. The notebook copies the code and audio from Drive, checks the 1,930 clips against the
+SHA-256 values in the provenance files, trains the five teachers, and then trains and evaluates the student with
+the new teacher weights. The seed sets the validation splits, the initial weights and the batch order of the
+teachers and the student.
 
 Mean ± sample standard deviation over the five runs:
 
@@ -69,8 +70,8 @@ Mean confusion matrix over the five runs (rows are the true class, 100 segments 
 | others | 1.6 | 13.0 | 6.2 | 1.0 | 7.2 | 71.0 |
 
 The result file of each run in [`results/v2/`](results/v2/) records the confusion matrix, the metrics, the runtime
-and the SHA-256 of the teacher weights, the student weights and the index files. `amark_v2_summary.json` holds the
-statistics above, and the weights of the five runs are in the release described under Weights.
+and the SHA-256 of the teacher weights, the student weights and the index files. `amark_v2_summary.json` contains
+the statistics above, and the weights of the five runs are in the release described under Weights.
 
 Compared with the paper weights, the v2 runs give 0.57 percentage points lower accuracy, 4.50 points lower macro
 precision, 0.57 points lower macro recall and 1.23 points higher macro F1 on the six-class task. On the binary task
@@ -78,32 +79,33 @@ accuracy, precision, recall and F1 change by −3.53, −4.96, +0.36 and −2.00
 falls because the v2 student labels more `others` segments as inter-floor noise, 29 of 100 against 6 for the paper
 weights.
 
-### Errors that remain
+### Remaining errors
 
 The mean confusion matrix shows the two error patterns that the paper reports. Hammer and thumping are confused in
-both directions, and inter-floor noise is often labeled `others`, most of all thumping and water. Voice, which the
+both directions, and inter-floor noise is often labeled `others`, especially thumping and water. Voice, which the
 paper reports as often confused with `others`, is the second best recognized class in v2, where its clips come from
 CHiME-6 adult conversation. A new pattern in v2 is that drill segments are often predicted as water.
 
 We attribute these errors to how the teachers are built and combined. Each teacher is a small CNN trained from
-scratch on 250 clips that sees one-second segments, and the student receives the teacher scores through a fixed
-rule, so a teacher that also responds to another class passes its error on to the student.
+scratch on 250 clips, with one-second segments as input. The teacher scores are combined by a fixed rule, so when a
+teacher also responds to another class, its error carries over to the student.
 
-### How KAMPA changes this
+### Changes in KAMPA
 
 [KAMPA](https://github.com/KAMPA-audio/KAMPA), the follow-up to A-Mark, keeps fixed binary teachers and a single
-student and changes the parts these errors point to. Its eight teachers are EfficientAT mn10 models pre-trained on
-AudioSet that see the whole 3-second clip. A meta-classifier fitted on the labeled clips
-combines the eight teacher scores into a nine-class distribution that includes `others`, so the weight of each
-teacher is learned from labeled data. Each selected unlabeled clip then receives one pseudo-label or two candidate
-labels with a confidence weight. KAMPA also splits water into `water_toilet` and `water_shower`. With 200 labeled
-clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision, 0.9316 ± 0.0102 macro recall and
-0.9314 ± 0.0098 macro F1 over seeds 1 to 5 on its nine-class test set of 430 clips.
+student but uses different teachers and a different way of combining their scores. Its eight teachers are
+EfficientAT mn10 models pre-trained on AudioSet, and they take the whole 3-second clip as input. A meta-classifier
+fitted on the labeled clips combines the eight teacher scores into a nine-class distribution that includes
+`others`, so the weight of each teacher is learned from labeled data. Each selected unlabeled clip then receives
+one pseudo-label or two candidate labels with a confidence weight. KAMPA also splits water into `water_toilet` and
+`water_shower`. With 200 labeled clips, KAMPA reaches 0.9316 ± 0.0102 accuracy, 0.9341 ± 0.0096 macro precision,
+0.9316 ± 0.0102 macro recall and 0.9314 ± 0.0098 macro F1 over seeds 1 to 5 on its nine-class test set of 430
+clips.
 
 ## Data
 
 The repository contains no audio, because most clips come from AI Hub, whose terms do not allow redistribution. The
-three student folders hold the following clips:
+three student folders contain the following clips:
 
 | Folder | v1 (paper) | v2 (retraining) |
 |---|---|---|
@@ -113,7 +115,7 @@ three student folders hold the following clips:
 
 [`data/provenance_v1.csv`](data/provenance_v1.csv) lists the v1 files. We matched 102 of them byte for byte to
 AI Hub dataset 71296 and marked the rest `unknown`. Tracing the files showed two problems in v1. The labeled
-`drill_sound` folder holds 7 clips, while the paper states 10 per class (`construction_drill_2`, `_4` and `_5` are
+`drill_sound` folder contains 7 clips, while the paper reports 10 per class (`construction_drill_2`, `_4` and `_5` are
 missing from the first commit on). The drill teacher's data (mark2.7.0, files 31 to 50) contains the 20
 `drill_sound` test clips.
 
@@ -143,8 +145,8 @@ student and the ten teacher files it was trained with.
 
 | Archive | Content |
 |---|---|
-| `A-Mark_v1_paper.zip` | The weights behind the paper and the v1 results above |
-| `A-Mark_v2_seed<n>.zip` (n = 42, 1, 2, 3, 4) | The five v2 runs |
+| `A-Mark_v1_paper.zip` | Weights used for the paper and the v1 results above |
+| `A-Mark_v2_seed<n>.zip` (n = 42, 1, 2, 3, 4) | Weights of the five v2 runs |
 
 `SHA256SUMS.txt` lists the SHA-256 of each archive and of each file in it. To evaluate a run, unzip its archive
 into this folder, prepare `data_test/` and `dataset_test.csv` with steps 4 and 5 of `run_all.py`, and run
@@ -161,16 +163,17 @@ python run_all.py --mark_version mark3.2.0 --seed 42
 
 `run_all.py` resamples every clip to 16 kHz and 15 s, builds the index files, trains the student and evaluates it on
 the test set. Its `--seed` option (default 42) sets the seed of the student, and `teacher_train.py` takes the same
-option. The notebook runs this chain for the teachers and the student once per seed and skips seeds whose results
-are already on Drive.
+option. For each seed, the notebook trains the teachers, trains the student and evaluates it, and it skips seeds whose
+results are already on Drive.
 
 The loss follows Eq. (1) of the paper, with fixed weights of 0.7 for the soft term and 0.3 for the hard term and a
 temperature of 4. Cross-entropy applies to the labeled segments and the KL term to all segments. During training the
 student keeps the weights with the lowest validation loss and stops after ten epochs without improvement. Its
 validation set is 10% of the labeled segments, split at segment level.
 
-We adapted the code of the first commit to the recollected v2 data and kept the model of the paper, namely the
-encoder, the text-embedding head, the five teachers and the loss of Eq. (1). The changes are the following.
+We adapted the code of the first commit to the recollected v2 data. The model of the paper, which consists of the
+encoder, the text-embedding head, the five teachers and the loss of Eq. (1), is unchanged. We made the following
+changes.
 
 1. We fixed two errors that stopped the pipeline. Step 5 of `run_all.py` called a missing script and now calls
    `generate_dataset_index_mark3.py --mode test`. The student's text embeddings included the parser's seventh class
